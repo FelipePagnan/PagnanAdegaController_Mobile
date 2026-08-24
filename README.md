@@ -1,0 +1,1 @@
+"# PagnanAdegaController_Mobile" 
