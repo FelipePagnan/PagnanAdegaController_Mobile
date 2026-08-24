@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:ERP.Adega.Mobile.ViewModels"
+             xmlns:models="clr-namespace:ERP.Adega.Mobile.Models"
+             x:Class="ERP.Adega.Mobile.Views.PDVPage"
+             x:DataType="vm:PDVViewModel"
+             Title="PDV"
+             BackgroundColor="{StaticResource Surface}">
+    <Grid RowDefinitions="Auto,*,Auto" Padding="16" RowSpacing="12">
+        <!-- Busca de produto (código de barras ou nome) -->
+        <Frame Style="{StaticResource Card}" Padding="12" Grid.Row="0">
+            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                <Entry Placeholder="Código de barras ou nome do produto..."
+                       Text="{Binding BuscaProduto}" ReturnType="Search"
+                       ReturnCommand="{Binding BuscarProdutoCommand}"/>
+                <Button Grid.Column="1" Text="🔍" Style="{StaticResource BtnPrimary}"
+                        WidthRequest="44" Padding="0" Command="{Binding BuscarProdutoCommand}"/>
+            </Grid>
+        </Frame>
+
+        <!-- Itens da venda -->
+        <CollectionView Grid.Row="1" ItemsSource="{Binding Itens}" EmptyView="Nenhum item adicionado">
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:ItemPDV">
+                    <Frame Style="{StaticResource Card}" Margin="0,4" Padding="12">
+                        <Grid ColumnDefinitions="*,Auto,Auto" RowDefinitions="Auto,Auto" ColumnSpacing="8">
+                            <Label Text="{Binding Nome}" FontAttributes="Bold" FontSize="14"/>
+                            <Label Grid.Row="1" FontSize="11" TextColor="{StaticResource Neutral500}">
+                                <Label.FormattedText>
+                                    <FormattedString>
+                                        <Span Text="{Binding PrecoUnitarioDisplay}"/>
+                                        <Span Text=" × "/>
+                                        <Span Text="{Binding Quantidade}"/>
+                                    </FormattedString>
+                                </Label.FormattedText>
+                            </Label>
+                            <!-- Controles de quantidade -->
+                            <HorizontalStackLayout Grid.Column="1" Grid.RowSpan="2" Spacing="4" VerticalOptions="Center">
+                                <Button Text="−" Style="{StaticResource BtnOutline}" WidthRequest="36" HeightRequest="36"
+                                        Padding="0" Command="{Binding Source={RelativeSource AncestorType={x:Type vm:PDVViewModel}}, Path=DecrementarItemCommand}" CommandParameter="{Binding .}"/>
+                                <Label Text="{Binding Quantidade}" VerticalOptions="Center" FontAttributes="Bold" WidthRequest="28" HorizontalTextAlignment="Center"/>
+                                <Button Text="+" Style="{StaticResource BtnTeal}" WidthRequest="36" HeightRequest="36"
+                                        Padding="0" Command="{Binding Source={RelativeSource AncestorType={x:Type vm:PDVViewModel}}, Path=IncrementarItemCommand}" CommandParameter="{Binding .}"/>
+                            </HorizontalStackLayout>
+                            <Label Grid.Column="2" Grid.RowSpan="2" Text="{Binding TotalDisplay}" FontAttributes="Bold"
+                                   TextColor="{StaticResource Primary500}" VerticalOptions="Center"/>
+                        </Grid>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <!-- Painel inferior: totais e finalizar -->
+        <Frame Style="{StaticResource Card}" Grid.Row="2" Padding="16">
+            <VerticalStackLayout Spacing="8">
+                <!-- Mensagens -->
+                <Label Text="{Binding ErrorMessage}" TextColor="{StaticResource Critical}"
+                       IsVisible="{Binding HasError}" FontSize="12"/>
+                <Label Text="{Binding UltimaVenda}" TextColor="{StaticResource Success}"
+                       IsVisible="{Binding HasSuccess}" FontSize="12"/>
+
+                <Grid ColumnDefinitions="*,Auto">
+                    <Label Text="Subtotal" TextColor="{StaticResource Neutral500}"/>
+                    <Label Grid.Column="1" Text="{Binding SubtotalDisplay}" FontAttributes="Bold"/>
+                </Grid>
+                <Grid ColumnDefinitions="*,Auto">
+                    <Label Text="Total" FontSize="18" FontAttributes="Bold" TextColor="{StaticResource Primary500}"/>
+                    <Label Grid.Column="1" Text="{Binding TotalDisplay}" FontSize="18" FontAttributes="Bold"
+                           TextColor="{StaticResource Primary500}"/>
+                </Grid>
+                <Grid ColumnDefinitions="*,Auto" IsVisible="{Binding TemTroco}">
+                    <Label Text="Troco" TextColor="{StaticResource Teal500}"/>
+                    <Label Grid.Column="1" Text="{Binding TrocoDisplay}" TextColor="{StaticResource Teal500}" FontAttributes="Bold"/>
+                </Grid>
+
+                <Grid ColumnDefinitions="*,8,*" ColumnSpacing="0">
+                    <Button Text="Pagamento" Style="{StaticResource BtnGold}" Command="{Binding AdicionarPagamentoCommand}"/>
+                    <Button Grid.Column="2" Text="Finalizar" Style="{StaticResource BtnTeal}" Command="{Binding FinalizarVendaCommand}"/>
+                </Grid>
+                <Button Text="Nova Venda" Style="{StaticResource BtnOutline}" Command="{Binding NovaVendaCommand}"/>
+
+                <ActivityIndicator IsRunning="{Binding IsLoading}" IsVisible="{Binding IsLoading}"/>
+            </VerticalStackLayout>
+        </Frame>
+    </Grid>
+</ContentPage>

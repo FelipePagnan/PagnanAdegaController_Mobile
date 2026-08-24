@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:ERP.Adega.Mobile.ViewModels"
+             xmlns:models="clr-namespace:ERP.Adega.Mobile.Models"
+             x:Class="ERP.Adega.Mobile.Views.TransferenciasPage"
+             x:DataType="vm:TransferenciasViewModel"
+             Title="Transferências"
+             BackgroundColor="{StaticResource Surface}">
+    <Grid RowDefinitions="Auto,*,Auto" Padding="16" RowSpacing="12">
+        <Label Text="Transferências" Style="{StaticResource PageTitle}"/>
+        <RefreshView Grid.Row="1" Command="{Binding CarregarCommand}" IsRefreshing="{Binding IsLoading}">
+            <CollectionView ItemsSource="{Binding Transferencias}" EmptyView="Nenhuma transferência">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="models:Transferencia">
+                        <Frame Style="{StaticResource Card}" Margin="0,4" Padding="12">
+                            <Grid ColumnDefinitions="*,Auto">
+                                <VerticalStackLayout Spacing="2">
+                                    <Label Text="{Binding NumeroDisplay}" FontAttributes="Bold" FontSize="14"/>
+                                    <Label Text="{Binding FilialOrigemNome}" FontSize="11" TextColor="{StaticResource Neutral500}"/>
+                                </VerticalStackLayout>
+                                <Label Grid.Column="1" Text="{Binding StatusLabel}" FontSize="12"
+                                       FontAttributes="Bold" VerticalOptions="Center" TextColor="{StaticResource Teal500}"/>
+                            </Grid>
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </RefreshView>
+        <ActivityIndicator Grid.Row="2" IsRunning="{Binding IsLoading}" IsVisible="{Binding IsLoading}"/>
+    </Grid>
+</ContentPage>

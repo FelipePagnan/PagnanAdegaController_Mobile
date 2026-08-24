@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- ═══════════════════════════════════════════════════════════════
+     ERP Adega — Design Tokens (MAUI)
+     Fonte única de verdade — espelha tokens.ts (Web) e Colors.xaml (Desktop)
+     ═══════════════════════════════════════════════════════════════ -->
+<ResourceDictionary xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+
+    <!-- ── Primária — Vinho ── -->
+    <Color x:Key="Primary50">#F5EFF0</Color>
+    <Color x:Key="Primary100">#E8D5D8</Color>
+    <Color x:Key="Primary200">#D4ACB2</Color>
+    <Color x:Key="Primary300">#B8747D</Color>
+    <Color x:Key="Primary400">#9B4753</Color>
+    <Color x:Key="Primary500">#722F37</Color>
+    <Color x:Key="Primary600">#5E262E</Color>
+    <Color x:Key="Primary700">#4A1D24</Color>
+    <Color x:Key="Primary800">#36141A</Color>
+    <Color x:Key="Primary900">#220B10</Color>
+
+    <!-- ── Secundária — Ouro ── -->
+    <Color x:Key="Gold50">#FBF8F0</Color>
+    <Color x:Key="Gold100">#F5EED8</Color>
+    <Color x:Key="Gold200">#EBDDB1</Color>
+    <Color x:Key="Gold300">#DCC97E</Color>
+    <Color x:Key="Gold400">#C8A951</Color>
+    <Color x:Key="Gold500">#B08E30</Color>
+    <Color x:Key="Gold600">#8E7226</Color>
+    <Color x:Key="Gold700">#6B561D</Color>
+
+    <!-- ── Ação — Verde Garrafa (Teal) ── -->
+    <Color x:Key="Teal50">#EFF7F7</Color>
+    <Color x:Key="Teal100">#D0EAEA</Color>
+    <Color x:Key="Teal200">#A1D5D6</Color>
+    <Color x:Key="Teal400">#2E9496</Color>
+    <Color x:Key="Teal500">#1B6B6D</Color>
+    <Color x:Key="Teal600">#165758</Color>
+    <Color x:Key="Teal700">#114243</Color>
+
+    <!-- ── Neutros ── -->
+    <Color x:Key="Neutral50">#F7F5F2</Color>
+    <Color x:Key="Neutral100">#ECEAE6</Color>
+    <Color x:Key="Neutral200">#D9D5CF</Color>
+    <Color x:Key="Neutral300">#B8B3AA</Color>
+    <Color x:Key="Neutral400">#969085</Color>
+    <Color x:Key="Neutral500">#747069</Color>
+    <Color x:Key="Neutral600">#5C5852</Color>
+    <Color x:Key="Neutral700">#44413C</Color>
+    <Color x:Key="Neutral800">#2C2A27</Color>
+    <Color x:Key="Neutral900">#1A1917</Color>
+
+    <!-- ── Superfícies ── -->
+    <Color x:Key="Surface">#FDFCFA</Color>
+    <Color x:Key="SurfaceAlt">#F7F5F2</Color>
+    <Color x:Key="White">#FFFFFF</Color>
+    <Color x:Key="Dark">#1A1917</Color>
+
+    <!-- ── Estados do sistema ── -->
+    <Color x:Key="Success">#2D8A4E</Color>
+    <Color x:Key="SuccessBg">#E8F5EE</Color>
+    <Color x:Key="Warning">#C4841D</Color>
+    <Color x:Key="WarningBg">#FFF4E0</Color>
+    <Color x:Key="Critical">#C03744</Color>
+    <Color x:Key="CriticalBg">#FCEDEF</Color>
+    <Color x:Key="Info">#2B6CB0</Color>
+    <Color x:Key="InfoBg">#EBF4FF</Color>
+    <Color x:Key="Reserved">#7B61C2</Color>
+    <Color x:Key="ReservedBg">#F0ECFA</Color>
+    <Color x:Key="Inactive">#969085</Color>
+    <Color x:Key="InactiveBg">#ECEAE6</Color>
+    <Color x:Key="Expiring">#D97706</Color>
+    <Color x:Key="ExpiringBg">#FFF7ED</Color>
+
+    <!-- ── Shell / Tab / Sidebar ── -->
+    <Color x:Key="ShellBg">#36141A</Color>
+    <Color x:Key="ShellFg">#E8D5D8</Color>
+    <Color x:Key="ShellActive">#722F37</Color>
+    <Color x:Key="ShellTabActive">#C8A951</Color>
+
+</ResourceDictionary>

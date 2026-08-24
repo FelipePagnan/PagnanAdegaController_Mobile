@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:ERP.Adega.Mobile.ViewModels"
+             xmlns:models="clr-namespace:ERP.Adega.Mobile.Models"
+             x:Class="ERP.Adega.Mobile.Views.InventarioPage"
+             x:DataType="vm:InventarioViewModel"
+             Title="Inventário"
+             BackgroundColor="{StaticResource Surface}">
+    <Grid RowDefinitions="Auto,Auto,*,Auto" Padding="16" RowSpacing="12">
+        <Label Text="Inventário" Style="{StaticResource PageTitle}"/>
+
+        <Frame Grid.Row="1" Style="{StaticResource Card}" Padding="12">
+            <VerticalStackLayout Spacing="8">
+                <Label Text="Motivo do Inventário (RN-012)" Style="{StaticResource FieldLabel}"/>
+                <Entry Placeholder="Motivo obrigatório..." Text="{Binding MotivoInventario}"/>
+            </VerticalStackLayout>
+        </Frame>
+
+        <RefreshView Grid.Row="2" Command="{Binding CarregarCommand}" IsRefreshing="{Binding IsLoading}">
+            <CollectionView ItemsSource="{Binding Itens}" EmptyView="Carregue o estoque para iniciar inventário">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="models:InventarioItem">
+                        <Frame Style="{StaticResource Card}" Margin="0,4" Padding="12"
+                               BackgroundColor="{Binding TemDiferenca, Converter={StaticResource InverseBoolConverter}}">
+                            <Grid ColumnDefinitions="*,80,80" ColumnSpacing="8">
+                                <VerticalStackLayout Spacing="2">
+                                    <Label Text="{Binding ProdutoNome}" FontAttributes="Bold" FontSize="13"/>
+                                    <Label FontSize="11" TextColor="{StaticResource Neutral500}">
+                                        <Label.FormattedText>
+                                            <FormattedString>
+                                                <Span Text="Sistema: "/><Span Text="{Binding SaldoSistema}"/>
+                                            </FormattedString>
+                                        </Label.FormattedText>
+                                    </Label>
+                                </VerticalStackLayout>
+                                <Entry Grid.Column="1" Text="{Binding QuantidadeContada}" Keyboard="Numeric"
+                                       HorizontalTextAlignment="Center" HeightRequest="36"/>
+                                <Label Grid.Column="2" VerticalOptions="Center" HorizontalTextAlignment="Center"
+                                       FontAttributes="Bold" FontSize="14">
+                                    <Label.FormattedText>
+                                        <FormattedString>
+                                            <Span Text="Dif: "/>
+                                            <Span Text="{Binding Diferenca}"/>
+                                        </FormattedString>
+                                    </Label.FormattedText>
+                                </Label>
+                            </Grid>
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </RefreshView>
+
+        <VerticalStackLayout Grid.Row="3" Spacing="8">
+            <Label Text="{Binding ErrorMessage}" TextColor="{StaticResource Critical}" IsVisible="{Binding HasError}" FontSize="12"/>
+            <Label Text="{Binding SuccessMessage}" TextColor="{StaticResource Success}" IsVisible="{Binding HasSuccess}" FontSize="12"/>
+            <Button Text="Aplicar Todos os Ajustes" Style="{StaticResource BtnTeal}"
+                    Command="{Binding AplicarTodosAjustesCommand}"/>
+        </VerticalStackLayout>
+    </Grid>
+</ContentPage>

@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:ERP.Adega.Mobile.ViewModels"
+             x:Class="ERP.Adega.Mobile.Views.ConfiguracoesPage"
+             x:DataType="vm:ConfiguracoesViewModel"
+             Title="Configurações"
+             BackgroundColor="{StaticResource Surface}">
+    <ScrollView>
+        <VerticalStackLayout Spacing="16" Padding="16">
+            <Label Text="Configurações" Style="{StaticResource PageTitle}"/>
+
+            <!-- Perfil do usuário -->
+            <Frame Style="{StaticResource Card}" Padding="20">
+                <VerticalStackLayout Spacing="12">
+                    <Frame BackgroundColor="{StaticResource Primary500}" CornerRadius="30"
+                           HeightRequest="60" WidthRequest="60" Padding="0" HasShadow="False"
+                           HorizontalOptions="Center">
+                        <Label Text="{Binding InicialUsuario}" FontSize="24" FontAttributes="Bold"
+                               TextColor="{StaticResource White}" HorizontalOptions="Center" VerticalOptions="Center"/>
+                    </Frame>
+                    <Label Text="{Binding NomeUsuario}" FontSize="18" FontAttributes="Bold" HorizontalOptions="Center"/>
+                    <Label Text="{Binding EmailUsuario}" FontSize="13" TextColor="{StaticResource Neutral500}" HorizontalOptions="Center"/>
+
+                    <BoxView HeightRequest="1" Color="{StaticResource Neutral100}" Margin="0,8"/>
+
+                    <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto,Auto" RowSpacing="8" ColumnSpacing="12">
+                        <Label Text="Perfil:" Style="{StaticResource FieldLabel}" Grid.Row="0"/>
+                        <Label Text="{Binding PerfilUsuario}" Grid.Row="0" Grid.Column="1" Style="{StaticResource ValueText}"/>
+                        <Label Text="Empresa:" Style="{StaticResource FieldLabel}" Grid.Row="1"/>
+                        <Label Text="{Binding EmpresaNome}" Grid.Row="1" Grid.Column="1" Style="{StaticResource ValueText}"/>
+                        <Label Text="Filial:" Style="{StaticResource FieldLabel}" Grid.Row="2"/>
+                        <Label Text="{Binding FilialNome}" Grid.Row="2" Grid.Column="1" Style="{StaticResource ValueText}"/>
+                    </Grid>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Info -->
+            <Frame Style="{StaticResource Card}" Padding="16">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="Sobre o App" Style="{StaticResource CardTitle}"/>
+                    <Label Text="ERP Adega Mobile v1.0" FontSize="13" TextColor="{StaticResource Neutral500}"/>
+                    <Label Text=".NET MAUI • Mesmas regras Web/Desktop" FontSize="11" TextColor="{StaticResource Neutral400}"/>
+                </VerticalStackLayout>
+            </Frame>
+
+            <Button Text="Sair do Sistema" Style="{StaticResource BtnDanger}" Command="{Binding LogoutCommand}" Margin="0,16,0,0"/>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

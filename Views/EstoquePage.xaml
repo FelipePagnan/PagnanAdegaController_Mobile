@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:ERP.Adega.Mobile.ViewModels"
+             xmlns:models="clr-namespace:ERP.Adega.Mobile.Models"
+             xmlns:conv="clr-namespace:ERP.Adega.Mobile.Converters"
+             x:Class="ERP.Adega.Mobile.Views.EstoquePage"
+             x:DataType="vm:EstoqueViewModel"
+             Title="Estoque"
+             BackgroundColor="{StaticResource Surface}">
+    <ContentPage.Resources>
+        <conv:NivelAlertaCorConverter x:Key="AlertaCor"/>
+        <conv:NivelAlertaBgConverter x:Key="AlertaBg"/>
+    </ContentPage.Resources>
+
+    <Grid RowDefinitions="Auto,*,Auto" Padding="16" RowSpacing="12">
+        <!-- Busca -->
+        <SearchBar Placeholder="Buscar produto..." Text="{Binding FiltroProduto}"
+                   SearchCommand="{Binding BuscarSaldosCommand}"/>
+
+        <!-- Lista de saldos -->
+        <RefreshView Grid.Row="1" Command="{Binding CarregarSaldosCommand}" IsRefreshing="{Binding IsLoading}">
+            <CollectionView ItemsSource="{Binding Saldos}" EmptyView="Nenhum saldo encontrado">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="models:EstoqueProduto">
+                        <Frame Style="{StaticResource Card}" Margin="0,4" Padding="12">
+                            <Grid ColumnDefinitions="4,*,Auto" ColumnSpacing="12">
+                                <BoxView CornerRadius="2"
+                                         Color="{Binding NivelAlerta, Converter={StaticResource AlertaCor}}"/>
+                                <VerticalStackLayout Grid.Column="1" Spacing="2">
+                                    <Label Text="{Binding ProdutoNome}" FontAttributes="Bold" FontSize="14"/>
+                                    <Label FontSize="11" TextColor="{StaticResource Neutral500}">
+                                        <Label.FormattedText>
+                                            <FormattedString>
+                                                <Span Text="Físico: "/><Span Text="{Binding EstoqueFisico}"/>
+                                                <Span Text="  Reserv: "/><Span Text="{Binding EstoqueReservado}"/>
+                                                <Span Text="  Disp: "/><Span Text="{Binding EstoqueDisponivel}"/>
+                                            </FormattedString>
+                                        </Label.FormattedText>
+                                    </Label>
+                                    <Label Text="{Binding FardosDisplay}" FontSize="11" TextColor="{StaticResource Neutral400}"/>
+                                </VerticalStackLayout>
+                                <Frame Grid.Column="2" Padding="6,2" CornerRadius="8" HasShadow="False"
+                                       BackgroundColor="{Binding NivelAlerta, Converter={StaticResource AlertaBg}}"
+                                       VerticalOptions="Center">
+                                    <Label Text="{Binding NivelAlertaLabel}" FontSize="10" FontAttributes="Bold"
+                                           TextColor="{Binding NivelAlerta, Converter={StaticResource AlertaCor}}"/>
+                                </Frame>
+                            </Grid>
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </RefreshView>
+
+        <!-- Paginação -->
+        <HorizontalStackLayout Grid.Row="2" HorizontalOptions="Center" Spacing="16">
+            <Button Text="← Anterior" Style="{StaticResource BtnOutline}" Command="{Binding PaginaAnteriorCommand}"
+                    HeightRequest="36" FontSize="12"/>
+            <Label VerticalOptions="Center" FontSize="12" TextColor="{StaticResource Neutral500}">
+                <Label.FormattedText>
+                    <FormattedString>
+                        <Span Text="{Binding PaginaSaldos}"/>
+                        <Span Text=" / "/>
+                        <Span Text="{Binding TotalPaginasSaldos}"/>
+                    </FormattedString>
+                </Label.FormattedText>
+            </Label>
+            <Button Text="Próxima →" Style="{StaticResource BtnOutline}" Command="{Binding ProximaPaginaCommand}"
+                    HeightRequest="36" FontSize="12"/>
+        </HorizontalStackLayout>
+    </Grid>
+</ContentPage>

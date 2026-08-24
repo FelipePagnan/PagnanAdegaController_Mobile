@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ERP.Adega.Mobile.Views.MoreMenuPage"
+             Title="Mais"
+             BackgroundColor="{StaticResource Surface}">
+    <ScrollView>
+        <VerticalStackLayout Spacing="0" Padding="16">
+            <Label Text="Módulos" Style="{StaticResource PageTitle}"/>
+            <Label Text="Acesse todos os módulos do ERP" Style="{StaticResource PageSubtitle}"/>
+
+            <!-- Menu grid -->
+            <Grid ColumnDefinitions="*,*" RowSpacing="12" ColumnSpacing="12">
+                <Frame Style="{StaticResource Card}" Padding="16" Grid.Row="0" Grid.Column="0">
+                    <Frame.GestureRecognizers><TapGestureRecognizer Tapped="OnNavProdutos"/></Frame.GestureRecognizers>
+                    <VerticalStackLayout Spacing="4" HorizontalOptions="Center">
+                        <Label Text="🍷" FontSize="28" HorizontalOptions="Center"/>
+                        <Label Text="Produtos" FontSize="13" FontAttributes="Bold" HorizontalOptions="Center"/>
+                    </VerticalStackLayout>
+                </Frame>
+                <Frame Style="{StaticResource Card}" Padding="16" Grid.Row="0" Grid.Column="1">
+                    <Frame.GestureRecognizers><TapGestureRecognizer Tapped="OnNavVendas"/></Frame.GestureRecognizers>
+                    <VerticalStackLayout Spacing="4" HorizontalOptions="Center">
+                        <Label Text="📋" FontSize="28" HorizontalOptions="Center"/>
+                        <Label Text="Histórico Vendas" FontSize="13" FontAttributes="Bold" HorizontalOptions="Center"/>
+                    </VerticalStackLayout>
+                </Frame>
+                <Frame Style="{StaticResource Card}" Padding="16" Grid.Row="1" Grid.Column="0">
+                    <Frame.GestureRecognizers><TapGestureRecognizer Tapped="OnNavCompras"/></Frame.GestureRecognizers>
+                    <VerticalStackLayout Spacing="4" HorizontalOptions="Center">
+                        <Label Text="📥" FontSize="28" HorizontalOptions="Center"/>
+                        <Label Text="Compras" FontSize="13" FontAttributes="Bold" HorizontalOptions="Center"/>
+                    </VerticalStackLayout>
+                </Frame>
+                <Frame Style="{StaticResource Card}" Padding="16" Grid.Row="1" Grid.Column="1">
+                    <Frame.GestureRecognizers><TapGestureRecognizer Tapped="OnNavFornecedores"/></Frame.GestureRecognizers>
+                    <VerticalStackLayout Spacing="4" HorizontalOptions="Center">
+                        <Label Text="🏭" FontSize="28" HorizontalOptions="Center"/>
+                        <Label Text="Fornecedores" FontSize="13" FontAttributes="Bold" HorizontalOptions="Center"/>
+                    </VerticalStackLayout>
+                </Frame>
+                <Frame Style="{StaticResource Card}" Padding="16" Grid.Row="2" Grid.Column="0">
+                    <Frame.GestureRecognizers><TapGestureRecognizer Tapped="OnNavFinanceiro"/></Frame.GestureRecognizers>
+                    <VerticalStackLayout Spacing="4" HorizontalOptions="Center">
+                        <Label Text="💰" FontSize="28" HorizontalOptions="Center"/>
+                        <Label Text="Financeiro" FontSize="13" FontAttributes="Bold" HorizontalOptions="Center"/>
+                    </VerticalStackLayout>
+                </Frame>
+                <Frame Style="{StaticResource Card}" Padding="16" Grid.Row="2" Grid.Column="1">
+                    <Frame.GestureRecognizers><TapGestureRecognizer Tapped="OnNavClientes"/></Frame.GestureRecognizers>
+                    <VerticalStackLayout Spacing="4" HorizontalOptions="Center">
+                        <Label Text="👥" FontSize="28" HorizontalOptions="Center"/>
+                        <Label Text="Clientes" FontSize="13" FontAttributes="Bold" HorizontalOptions="Center"/>
+                    </VerticalStackLayout>
+                </Frame>
+                <Frame Style="{StaticResource Card}" Padding="16" Grid.Row="3" Grid.Column="0">
+                    <Frame.GestureRecognizers><TapGestureRecognizer Tapped="OnNavReservas"/></Frame.GestureRecognizers>
+                    <VerticalStackLayout Spacing="4" HorizontalOptions="Center">
+                        <Label Text="📅" FontSize="28" HorizontalOptions="Center"/>
+                        <Label Text="Reservas" FontSize="13" FontAttributes="Bold" HorizontalOptions="Center"/>
+                    </VerticalStackLayout>
+                </Frame>
+                <Frame Style="{StaticResource Card}" Padding="16" Grid.Row="3" Grid.Column="1">
+                    <Frame.GestureRecognizers><TapGestureRecognizer Tapped="OnNavTransferencias"/></Frame.GestureRecognizers>
+                    <VerticalStackLayout Spacing="4" HorizontalOptions="Center">
+                        <Label Text="🔄" FontSize="28" HorizontalOptions="Center"/>
+                        <Label Text="Transferências" FontSize="13" FontAttributes="Bold" HorizontalOptions="Center"/>
+                    </VerticalStackLayout>
+                </Frame>
+                <Frame Style="{StaticResource Card}" Padding="16" Grid.Row="4" Grid.Column="0">
+                    <Frame.GestureRecognizers><TapGestureRecognizer Tapped="OnNavInventario"/></Frame.GestureRecognizers>
+                    <VerticalStackLayout Spacing="4" HorizontalOptions="Center">
+                        <Label Text="📊" FontSize="28" HorizontalOptions="Center"/>
+                        <Label Text="Inventário" FontSize="13" FontAttributes="Bold" HorizontalOptions="Center"/>
+                    </VerticalStackLayout>
+                </Frame>
+                <Frame Style="{StaticResource Card}" Padding="16" Grid.Row="4" Grid.Column="1">
+                    <Frame.GestureRecognizers><TapGestureRecognizer Tapped="OnNavNotificacoes"/></Frame.GestureRecognizers>
+                    <VerticalStackLayout Spacing="4" HorizontalOptions="Center">
+                        <Label Text="🔔" FontSize="28" HorizontalOptions="Center"/>
+                        <Label Text="Notificações" FontSize="13" FontAttributes="Bold" HorizontalOptions="Center"/>
+                    </VerticalStackLayout>
+                </Frame>
+                <Frame Style="{StaticResource Card}" Padding="16" Grid.Row="5" Grid.Column="0" Grid.ColumnSpan="2">
+                    <Frame.GestureRecognizers><TapGestureRecognizer Tapped="OnNavConfiguracoes"/></Frame.GestureRecognizers>
+                    <HorizontalStackLayout Spacing="12" HorizontalOptions="Center">
+                        <Label Text="⚙️" FontSize="28"/>
+                        <Label Text="Configurações" FontSize="13" FontAttributes="Bold" VerticalOptions="Center"/>
+                    </HorizontalStackLayout>
+                </Frame>
+            </Grid>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

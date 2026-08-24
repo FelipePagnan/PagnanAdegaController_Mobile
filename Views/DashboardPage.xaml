@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:ERP.Adega.Mobile.ViewModels"
+             xmlns:conv="clr-namespace:ERP.Adega.Mobile.Converters"
+             x:Class="ERP.Adega.Mobile.Views.DashboardPage"
+             x:DataType="vm:DashboardViewModel"
+             Title="Dashboard"
+             BackgroundColor="{StaticResource Surface}">
+    <ContentPage.Resources>
+        <conv:KpiCorConverter x:Key="KpiCor"/>
+        <conv:KpiBgConverter x:Key="KpiBg"/>
+        <conv:VarianteCorConverter x:Key="VarCor"/>
+    </ContentPage.Resources>
+
+    <RefreshView Command="{Binding CarregarCommand}" IsRefreshing="{Binding IsLoading}">
+        <ScrollView>
+            <VerticalStackLayout Spacing="16" Padding="16">
+                <Label Text="{Binding FilialNome}" Style="{StaticResource PageTitle}"/>
+                <Label Text="{Binding DataHoraAtual}" Style="{StaticResource PageSubtitle}"/>
+
+                <!-- KPIs -->
+                <FlexLayout Wrap="Wrap" JustifyContent="SpaceBetween">
+                    <BindableLayout.ItemsSource>
+                        <x:Reference Name="kpiCollection"/>
+                    </BindableLayout.ItemsSource>
+                </FlexLayout>
+                <CollectionView x:Name="kpiCollection" ItemsSource="{Binding Kpis}" ItemsLayout="VerticalGrid, 2">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate x:DataType="vm:DashboardViewModel">
+                            <!-- Fallback: simple vertical list -->
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+
+                <!-- KPIs as simple stack -->
+                <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto" ColumnSpacing="12" RowSpacing="12">
+                    <BindableLayout.ItemsSource>
+                        <Binding Path="Kpis"/>
+                    </BindableLayout.ItemsSource>
+                </Grid>
+
+                <!-- Simplified KPI cards via CollectionView -->
+                <Label Text="Resumo" Style="{StaticResource CardTitle}" Margin="0,8,0,0"/>
+                <CollectionView ItemsSource="{Binding Kpis}" ItemsLayout="VerticalGrid, 2" HeightRequest="220">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate x:DataType="models:DashboardKpi" xmlns:models="clr-namespace:ERP.Adega.Mobile.Models">
+                            <Frame Style="{StaticResource Card}" Margin="4" Padding="12"
+                                   BackgroundColor="{Binding Cor, Converter={StaticResource KpiBg}}">
+                                <VerticalStackLayout Spacing="4">
+                                    <Label Text="{Binding Icone}" FontSize="20"/>
+                                    <Label Text="{Binding Valor}" FontSize="20" FontAttributes="Bold"
+                                           TextColor="{Binding Cor, Converter={StaticResource KpiCor}}"/>
+                                    <Label Text="{Binding Label}" FontSize="11" TextColor="{StaticResource Neutral700}"/>
+                                    <Label Text="{Binding Sub}" FontSize="10" TextColor="{StaticResource Neutral500}"/>
+                                </VerticalStackLayout>
+                            </Frame>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+
+                <!-- Alertas -->
+                <Label Text="Alertas de Estoque" Style="{StaticResource CardTitle}" Margin="0,8,0,0"/>
+                <CollectionView ItemsSource="{Binding Alertas}" EmptyView="Nenhum alerta">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate x:DataType="models:AlertaEstoque" xmlns:models="clr-namespace:ERP.Adega.Mobile.Models">
+                            <Frame Style="{StaticResource Card}" Margin="0,4" Padding="12">
+                                <HorizontalStackLayout Spacing="12">
+                                    <BoxView WidthRequest="4" CornerRadius="2"
+                                             Color="{Binding Variante, Converter={StaticResource VarCor}}"/>
+                                    <VerticalStackLayout Spacing="2">
+                                        <Label Text="{Binding Produto}" FontAttributes="Bold" FontSize="13"/>
+                                        <Label Text="{Binding Tipo}" FontSize="11"
+                                               TextColor="{Binding Variante, Converter={StaticResource VarCor}}"/>
+                                        <Label Text="{Binding Detalhe}" FontSize="11" TextColor="{StaticResource Neutral500}"/>
+                                    </VerticalStackLayout>
+                                </HorizontalStackLayout>
+                            </Frame>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+
+                <!-- Últimas vendas -->
+                <Label Text="Vendas Recentes" Style="{StaticResource CardTitle}" Margin="0,8,0,0"/>
+                <CollectionView ItemsSource="{Binding VendasRecentes}" EmptyView="Sem vendas recentes">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate x:DataType="models:VendaResumo" xmlns:models="clr-namespace:ERP.Adega.Mobile.Models">
+                            <Frame Style="{StaticResource Card}" Margin="0,4" Padding="12">
+                                <Grid ColumnDefinitions="*,Auto">
+                                    <VerticalStackLayout Spacing="2">
+                                        <Label Text="{Binding NumeroDisplay}" FontAttributes="Bold" FontSize="14"/>
+                                        <Label Text="{Binding CriadoEmDisplay}" FontSize="11" TextColor="{StaticResource Neutral500}"/>
+                                    </VerticalStackLayout>
+                                    <Label Grid.Column="1" Text="{Binding TotalDisplay}" FontAttributes="Bold"
+                                           TextColor="{StaticResource Teal500}" VerticalOptions="Center"/>
+                                </Grid>
+                            </Frame>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+
+                <!-- Sincronização -->
+                <Label FontSize="10" TextColor="{StaticResource Neutral400}" HorizontalOptions="Center" Margin="0,16,0,0">
+                    <Label.FormattedText>
+                        <FormattedString>
+                            <Span Text="Última sincronização: "/>
+                            <Span Text="{Binding UltimaSincronizacao}"/>
+                        </FormattedString>
+                    </Label.FormattedText>
+                </Label>
+            </VerticalStackLayout>
+        </ScrollView>
+    </RefreshView>
+</ContentPage>

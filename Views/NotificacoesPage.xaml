@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:ERP.Adega.Mobile.ViewModels"
+             xmlns:models="clr-namespace:ERP.Adega.Mobile.Models"
+             x:Class="ERP.Adega.Mobile.Views.NotificacoesPage"
+             x:DataType="vm:NotificacoesViewModel"
+             Title="Notificações"
+             BackgroundColor="{StaticResource Surface}">
+    <Grid RowDefinitions="Auto,Auto,*" Padding="16" RowSpacing="12">
+        <Grid ColumnDefinitions="*,Auto">
+            <Label Text="Notificações" Style="{StaticResource PageTitle}"/>
+            <Button Grid.Column="1" Text="Marcar Todas" Style="{StaticResource BtnOutline}"
+                    HeightRequest="36" FontSize="11" Command="{Binding MarcarTodasLidasCommand}"/>
+        </Grid>
+        <Frame Grid.Row="1" Style="{StaticResource Badge}" BackgroundColor="{StaticResource InfoBg}" HorizontalOptions="Start">
+            <Label FontSize="11" TextColor="{StaticResource Info}">
+                <Label.FormattedText>
+                    <FormattedString>
+                        <Span Text="{Binding NaoLidas}"/>
+                        <Span Text=" não lidas"/>
+                    </FormattedString>
+                </Label.FormattedText>
+            </Label>
+        </Frame>
+        <RefreshView Grid.Row="2" Command="{Binding CarregarCommand}" IsRefreshing="{Binding IsLoading}">
+            <CollectionView ItemsSource="{Binding Notificacoes}" EmptyView="Sem notificações">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="models:Notificacao">
+                        <Frame Style="{StaticResource Card}" Margin="0,4" Padding="12"
+                               BackgroundColor="{StaticResource White}" Opacity="{Binding NaoLida, Converter={StaticResource InverseBoolConverter}}">
+                            <VerticalStackLayout Spacing="4">
+                                <HorizontalStackLayout Spacing="8">
+                                    <BoxView WidthRequest="8" HeightRequest="8" CornerRadius="4"
+                                             Color="{StaticResource Info}" IsVisible="{Binding NaoLida}"/>
+                                    <Label Text="{Binding Titulo}" FontAttributes="Bold" FontSize="13"/>
+                                </HorizontalStackLayout>
+                                <Label Text="{Binding Mensagem}" FontSize="12" TextColor="{StaticResource Neutral600}"/>
+                                <Label Text="{Binding CriadoEmDisplay}" FontSize="10" TextColor="{StaticResource Neutral400}"/>
+                            </VerticalStackLayout>
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </RefreshView>
+    </Grid>
+</ContentPage>

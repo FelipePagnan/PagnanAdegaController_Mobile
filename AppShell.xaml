@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- ═══════════════════════════════════════════════════════════════
+     ERP Adega — Shell (MAUI)
+     Navegação por abas + flyout, mesma estrutura do menu do Desktop
+     ═══════════════════════════════════════════════════════════════ -->
+<Shell xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+       xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+       xmlns:views="clr-namespace:ERP.Adega.Mobile.Views"
+       x:Class="ERP.Adega.Mobile.AppShell"
+       Shell.FlyoutBehavior="Flyout"
+       Shell.FlyoutBackgroundColor="{StaticResource Primary800}"
+       Shell.ForegroundColor="{StaticResource ShellFg}"
+       Shell.TitleColor="{StaticResource White}"
+       Shell.BackgroundColor="{StaticResource Primary500}"
+       Shell.TabBarBackgroundColor="{StaticResource White}"
+       Shell.TabBarForegroundColor="{StaticResource Primary500}"
+       Shell.TabBarUnselectedColor="{StaticResource Neutral400}"
+       Shell.TabBarTitleColor="{StaticResource Primary500}"
+       Title="ERP Adega">
+
+    <!-- ── Login (sem Shell chrome) ── -->
+    <ShellContent Route="login"
+                  ContentTemplate="{DataTemplate views:LoginPage}"
+                  Shell.FlyoutItemIsVisible="False"
+                  Shell.TabBarIsVisible="False"
+                  Shell.NavBarIsVisible="False"/>
+
+    <!-- ── Tab principal ── -->
+    <TabBar Route="main">
+        <ShellContent Title="Dashboard" Icon="home_icon.png"
+                      ContentTemplate="{DataTemplate views:DashboardPage}"/>
+        <ShellContent Title="PDV" Icon="cart_icon.png"
+                      ContentTemplate="{DataTemplate views:PDVPage}"/>
+        <ShellContent Title="Estoque" Icon="box_icon.png"
+                      ContentTemplate="{DataTemplate views:EstoquePage}"/>
+        <ShellContent Title="Mais" Icon="menu_icon.png"
+                      ContentTemplate="{DataTemplate views:MoreMenuPage}"/>
+    </TabBar>
+
+</Shell>

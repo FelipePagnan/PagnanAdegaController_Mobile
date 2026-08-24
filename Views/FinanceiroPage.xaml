@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:ERP.Adega.Mobile.ViewModels"
+             xmlns:models="clr-namespace:ERP.Adega.Mobile.Models"
+             x:Class="ERP.Adega.Mobile.Views.FinanceiroPage"
+             x:DataType="vm:FinanceiroViewModel"
+             Title="Financeiro"
+             BackgroundColor="{StaticResource Surface}">
+    <RefreshView Command="{Binding CarregarCommand}" IsRefreshing="{Binding IsLoading}">
+        <ScrollView>
+            <VerticalStackLayout Spacing="16" Padding="16">
+                <Label Text="Financeiro" Style="{StaticResource PageTitle}"/>
+
+                <!-- Resumo cards -->
+                <Grid ColumnDefinitions="*,*,*" ColumnSpacing="8">
+                    <Frame Style="{StaticResource Card}" Padding="10" BackgroundColor="{StaticResource SuccessBg}">
+                        <VerticalStackLayout Spacing="2">
+                            <Label Text="A Receber" FontSize="10" TextColor="{StaticResource Success}"/>
+                            <Label Text="{Binding TotalAReceberDisplay}" FontSize="14" FontAttributes="Bold" TextColor="{StaticResource Success}"/>
+                        </VerticalStackLayout>
+                    </Frame>
+                    <Frame Grid.Column="1" Style="{StaticResource Card}" Padding="10" BackgroundColor="{StaticResource CriticalBg}">
+                        <VerticalStackLayout Spacing="2">
+                            <Label Text="A Pagar" FontSize="10" TextColor="{StaticResource Critical}"/>
+                            <Label Text="{Binding TotalAPagarDisplay}" FontSize="14" FontAttributes="Bold" TextColor="{StaticResource Critical}"/>
+                        </VerticalStackLayout>
+                    </Frame>
+                    <Frame Grid.Column="2" Style="{StaticResource Card}" Padding="10" BackgroundColor="{StaticResource InfoBg}">
+                        <VerticalStackLayout Spacing="2">
+                            <Label Text="Saldo" FontSize="10" TextColor="{StaticResource Info}"/>
+                            <Label Text="{Binding SaldoProjetadoDisplay}" FontSize="14" FontAttributes="Bold" TextColor="{StaticResource Info}"/>
+                        </VerticalStackLayout>
+                    </Frame>
+                </Grid>
+
+                <!-- Contas a Receber -->
+                <Label Text="Contas a Receber" Style="{StaticResource CardTitle}"/>
+                <CollectionView ItemsSource="{Binding ContasAReceber}" EmptyView="Sem contas a receber">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate x:DataType="models:Conta">
+                            <Frame Style="{StaticResource Card}" Margin="0,4" Padding="12">
+                                <Grid ColumnDefinitions="*,Auto">
+                                    <VerticalStackLayout Spacing="2">
+                                        <Label Text="{Binding Descricao}" FontAttributes="Bold" FontSize="13"/>
+                                        <Label Text="{Binding DataVencimentoDisplay}" FontSize="11" TextColor="{StaticResource Neutral500}"/>
+                                    </VerticalStackLayout>
+                                    <VerticalStackLayout Grid.Column="1" VerticalOptions="Center">
+                                        <Label Text="{Binding ValorDisplay}" FontAttributes="Bold" TextColor="{StaticResource Success}"/>
+                                        <Label Text="{Binding StatusLabel}" FontSize="10" TextColor="{StaticResource Neutral400}" HorizontalTextAlignment="End"/>
+                                    </VerticalStackLayout>
+                                </Grid>
+                            </Frame>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+
+                <!-- Contas a Pagar -->
+                <Label Text="Contas a Pagar" Style="{StaticResource CardTitle}"/>
+                <CollectionView ItemsSource="{Binding ContasAPagar}" EmptyView="Sem contas a pagar">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate x:DataType="models:Conta">
+                            <Frame Style="{StaticResource Card}" Margin="0,4" Padding="12">
+                                <Grid ColumnDefinitions="*,Auto">
+                                    <VerticalStackLayout Spacing="2">
+                                        <Label Text="{Binding Descricao}" FontAttributes="Bold" FontSize="13"/>
+                                        <Label Text="{Binding DataVencimentoDisplay}" FontSize="11" TextColor="{StaticResource Neutral500}"/>
+                                    </VerticalStackLayout>
+                                    <VerticalStackLayout Grid.Column="1" VerticalOptions="Center">
+                                        <Label Text="{Binding ValorDisplay}" FontAttributes="Bold" TextColor="{StaticResource Critical}"/>
+                                        <Label Text="{Binding StatusLabel}" FontSize="10" TextColor="{StaticResource Neutral400}" HorizontalTextAlignment="End"/>
+                                    </VerticalStackLayout>
+                                </Grid>
+                            </Frame>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+            </VerticalStackLayout>
+        </ScrollView>
+    </RefreshView>
+</ContentPage>
